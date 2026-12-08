@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamly - Explore the World</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<header class="navbar">
+  <a href="#home" class="logo">Roamly.</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="signInBtn" class="signin" type="button">Sign In</button>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">DISCOVER YOUR NEXT ADVENTURE</p>
+    <h1>Find your next<br>great escape.</h1>
+    <p>Explore beautiful destinations and create memories that last forever.</p>
+    <div class="search-box">
+      <div><label for="destination">Where</label><input id="destination" placeholder="Search destinations"></div>
+      <div><label for="tripDate">When / Anytime</label><input id="tripDate" type="date"></div>
+      <button id="searchBtn" type="button">Explore</button>
+    </div>
+  </div>
+</section>
+
+<section id="destinations" class="section">
+  <div class="section-heading">
+    <div><p class="eyebrow">EXPLORE THE WORLD</p><h2>Popular destinations</h2></div>
+    <a href="#destinations">Discover more →</a>
+  </div>
+  <div class="destination-grid" id="destinationGrid">
+    <article class="trip-card" data-nightly-rate="240">
+      <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800" alt="New York">
+      <div class="card-info"><h3>New York</h3><p>United States</p><button class="wishlist-btn" data-trip="New York" type="button">♡ Add to Wishlist</button><button class="book-trip-btn" data-trip="New York" type="button">Book this trip</button></div>
+    </article>
+    <article class="trip-card" data-nightly-rate="220">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris">
+      <div class="card-info"><h3>Paris</h3><p>France</p><button class="wishlist-btn" data-trip="Paris" type="button">♡ Add to Wishlist</button><button class="book-trip-btn" data-trip="Paris" type="button">Book this trip</button></div>
+    </article>
+    <article class="trip-card" data-nightly-rate="190">
+      <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=800" alt="Mountains">
+      <div class="card-info"><h3>Swiss Alps</h3><p>Switzerland</p><button class="wishlist-btn" data-trip="Swiss Alps" type="button">♡ Add to Wishlist</button><button class="book-trip-btn" data-trip="Swiss Alps" type="button">Book this trip</button></div>
+    </article>
+  </div>
+</section>
+
+<section id="about" class="section about">
+  <p class="eyebrow">ABOUT ROAMLY</p><h2>Travel beyond the ordinary.</h2>
+  <p>Discover new places, explore different cultures and make every journey meaningful.</p>
+  <a href="#destinations" class="explore-link">Explore destinations ↗</a>
+</section>
+
+<section id="wishlist" class="section">
+  <p class="eyebrow">YOUR SAVED PLACES</p><h2>My Wishlist</h2>
+  <div id="wishlistItems" class="wishlist-items">Your saved trips will appear here.</div>
+</section>
+
+<section id="contact" class="section contact">
+  <h2>Ready for your next adventure?</h2><p>Start exploring with Roamly.</p>
+  <a href="#destinations">Find your destination ↗</a>
+</section>
+
+<footer><a href="#home" class="logo">Roamly.</a><p>© 2026 Roamly. Explore more. Live more.</p></footer>
+
+<div id="bookingModal" class="modal" aria-hidden="true">
+  <div class="modal-content booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <button class="close" id="closeBookingModal" type="button" aria-label="Close booking">×</button>
+    <p class="eyebrow">PLAN YOUR GETAWAY</p><h2 id="bookingTitle">Book your trip</h2><p id="bookingDestination" class="booking-destination"></p>
+    <form id="bookingForm">
+      <div class="booking-fields">
+        <label>Start date<input id="startDate" type="date" required></label>
+        <label>End date<input id="endDate" type="date" required></label>
+        <label>Adults<input id="adultCount" type="number" min="1" value="2" required></label>
+        <label>Children<input id="childCount" type="number" min="0" value="0" required></label>
+        <label>Infants<input id="infantCount" type="number" min="0" value="0" required></label>
+      </div>
+      <p class="estimate-label">Estimated trip cost</p><p id="estimatedCost" class="estimated-cost" aria-live="polite">$0</p><p id="estimateNote" class="estimate-note">Choose your dates to see an estimate.</p><p id="bookingError" class="booking-error" role="alert"></p>
+      <button class="booking-primary" type="submit">Continue to booking options</button>
+    </form>
+    <div id="bookingOptions" class="booking-options" hidden>
+      <h3>Choose a booking option</h3>
+      <label class="booking-option"><input type="radio" name="bookingOption" value="standard" checked><span><strong>Standard</strong><small>Included in your estimated trip cost</small></span><strong>$0</strong></label>
+      <label class="booking-option"><input type="radio" name="bookingOption" value="flexible"><span><strong>Flexible booking</strong><small>One date change; added to your estimate</small></span><strong>$35</strong></label>
+      <p id="bookingSummary" class="booking-summary"></p><p id="bookingConfirmation" class="booking-confirmation" role="status"></p>
+      <div class="booking-actions"><button id="backToDetails" class="booking-secondary" type="button">Back</button><button id="confirmBooking" class="booking-primary" type="button">Confirm booking</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="signInModal" class="modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
+    <button class="close" id="closeModal" type="button">×</button><h2 id="signInTitle">Welcome to Roamly</h2><p>Sign in to save your favourite destinations.</p>
+    <form id="signInForm"><input type="email" id="email" placeholder="Email address" required><input type="password" id="password" placeholder="Password" required><button type="submit">Continue</button></form><p id="loginMessage"></p>
+  </div>
+</div>
+<script src="scrip2.js"></script>
+</body>
+</html>
